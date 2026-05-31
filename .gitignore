@@ -1,0 +1,58 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+.pub-cache/
+.pub/
+**/doc/api/
+*.dart.js
+*.info.json
+*.js.deps
+*.js.map
+coverage/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# macOS
+.DS_Store
+
+# iOS
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Runner.xcworkspace/xcuserdata/
+
+# Android
+**/android/.gradle
+**/android/captures/
+**/android/local.properties
+**/android/key.properties
+**/android/app/release/
+*.keystore
+*.jks
+
+# Secrets — never commit API keys or local LLM endpoints
+.env
+.env.local
+*.secret
+
+# Local LLM / model artifacts (large)
+*.gguf
+*.mlmodel
+*.mlpackage
+models/
+
+# Playwright MCP scratch output (not part of the app)
+.playwright-mcp/

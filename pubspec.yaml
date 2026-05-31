@@ -1,0 +1,74 @@
+name: wellbeing_companion
+description: "Local-first, privacy-first, bring-your-own-LLM wellbeing companion. Reads your own Apple Health / Health Connect data and reflects on it in plain language. Not a medical device."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+
+  # HTTP client for the self-hosted and cloud LLM backends, which speak an
+  # OpenAI-compatible API (Ollama / LM Studio / vLLM, or a frontier API with the
+  # user's own key). The on-device backend uses no network.
+  http: ^1.6.0
+
+  # HealthKit (iOS) / Health Connect (Android) access for the data-ingestion
+  # layer. NOTE: this plugin requires native platform setup that `flutter
+  # create` does not generate — iOS Info.plist usage descriptions + the
+  # HealthKit entitlement, and the Android Health Connect permissions/manifest
+  # entries. That device tooling is deferred (see README build status). The
+  # pure-Dart core depends only on the abstract HealthRepository, never on this
+  # plugin's types directly.
+  health: ^13.3.1
+
+  # Riverpod for app state (backend selection, consent, derived metrics, etc.).
+  flutter_riverpod: ^3.3.1
+
+  # Date/number formatting for trend and daily-metrics presentation.
+  intl: ^0.20.2
+  flutter_gemma: ^0.13.6
+  flutter_secure_storage: ^10.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^6.0.0
+
+  # Mocking for the injectable LlmBackend / HealthRepository in unit tests.
+  mocktail: ^1.0.5
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
